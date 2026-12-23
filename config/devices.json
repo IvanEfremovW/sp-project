@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0",
+  "lines": [
+    {"line_id": "line-a", "name": "Линия A — штамповка и термообработка"},
+    {"line_id": "line-b", "name": "Линия B — механообработка и сборка"}
+  ],
+  "device_types": {
+    "press": {
+      "base": {"temperature_c": 68.0, "vibration_mm_s": 2.2, "pressure_kpa": 300.0, "power_kw": 14.0},
+      "thresholds": {"temperature_warn_c": 80.0, "temperature_crit_c": 90.0, "vibration_warn_mm_s": 4.0, "vibration_crit_mm_s": 6.0}
+    },
+    "cnc": {
+      "base": {"temperature_c": 56.0, "vibration_mm_s": 1.6, "pressure_kpa": 210.0, "power_kw": 8.0},
+      "thresholds": {"temperature_warn_c": 70.0, "temperature_crit_c": 80.0, "vibration_warn_mm_s": 3.5, "vibration_crit_mm_s": 5.0}
+    },
+    "kiln": {
+      "base": {"temperature_c": 120.0, "vibration_mm_s": 1.8, "pressure_kpa": 180.0, "power_kw": 32.0},
+      "thresholds": {"temperature_warn_c": 150.0, "temperature_crit_c": 170.0, "vibration_warn_mm_s": 2.5, "vibration_crit_mm_s": 4.0}
+    },
+    "conveyor": {
+      "base": {"temperature_c": 42.0, "vibration_mm_s": 1.2, "pressure_kpa": 160.0, "power_kw": 4.0},
+      "thresholds": {"temperature_warn_c": 55.0, "temperature_crit_c": 65.0, "vibration_warn_mm_s": 2.5, "vibration_crit_mm_s": 4.0}
+    },
+    "compressor": {
+      "base": {"temperature_c": 74.0, "vibration_mm_s": 2.4, "pressure_kpa": 480.0, "power_kw": 22.0},
+      "thresholds": {"temperature_warn_c": 85.0, "temperature_crit_c": 95.0, "vibration_warn_mm_s": 4.0, "vibration_crit_mm_s": 6.0}
+    }
+  },
+  "devices": [
+    {"device_id": "press-01", "line_id": "line-a", "device_type": "press"},
+    {"device_id": "press-02", "line_id": "line-a", "device_type": "press"},
+    {"device_id": "press-03", "line_id": "line-a", "device_type": "press", "anomaly": "overheat"},
+    {"device_id": "cnc-01", "line_id": "line-a", "device_type": "cnc"},
+    {"device_id": "cnc-02", "line_id": "line-a", "device_type": "cnc"},
+    {"device_id": "kiln-01", "line_id": "line-a", "device_type": "kiln"},
+    {"device_id": "kiln-02", "line_id": "line-a", "device_type": "kiln"},
+    {"device_id": "conveyor-01", "line_id": "line-a", "device_type": "conveyor"},
+    {"device_id": "compressor-01", "line_id": "line-a", "device_type": "compressor"},
+    {"device_id": "compressor-02", "line_id": "line-a", "device_type": "compressor", "anomaly": "vibration"},
+    {"device_id": "press-04", "line_id": "line-b", "device_type": "press"},
+    {"device_id": "press-05", "line_id": "line-b", "device_type": "press"},
+    {"device_id": "cnc-03", "line_id": "line-b", "device_type": "cnc"},
+    {"device_id": "cnc-04", "line_id": "line-b", "device_type": "cnc"},
+    {"device_id": "kiln-03", "line_id": "line-b", "device_type": "kiln"},
+    {"device_id": "kiln-04", "line_id": "line-b", "device_type": "kiln"},
+    {"device_id": "conveyor-02", "line_id": "line-b", "device_type": "conveyor"},
+    {"device_id": "conveyor-03", "line_id": "line-b", "device_type": "conveyor"},
+    {"device_id": "compressor-03", "line_id": "line-b", "device_type": "compressor"},
+    {"device_id": "compressor-04", "line_id": "line-b", "device_type": "compressor"}
+  ]
+}

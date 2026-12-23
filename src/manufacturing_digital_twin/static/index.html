@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Цифровой двойник производственной линии</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div>
+          <p class="eyebrow">ПОТОКОВАЯ ТЕЛЕМЕТРИЯ</p>
+          <h1>Цифровой двойник линии</h1>
+        </div>
+      </div>
+      <div class="topbar-status">
+        <span class="source-label" id="sourceLabel">Источник: —</span>
+        <span class="status-pill" id="statusPill">Загрузка</span>
+        <span class="updated-at" id="updatedAt">Обновление: —</span>
+      </div>
+    </header>
+
+    <div class="error-banner" id="errorBanner" role="alert" hidden></div>
+
+    <section class="kpi-grid" aria-label="Ключевые показатели">
+      <article class="kpi-card">
+        <span class="kpi-label">События в секунду</span>
+        <strong class="kpi-value" id="kpiRate">—</strong>
+        <span class="kpi-note" id="kpiRateNote">обработано после дедупликации</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Активные устройства</span>
+        <strong class="kpi-value" id="kpiDevices">—</strong>
+        <span class="kpi-note" id="kpiDevicesNote">устройств в контуре</span>
+      </article>
+      <article class="kpi-card kpi-alert">
+        <span class="kpi-label">Активные оповещения</span>
+        <strong class="kpi-value" id="kpiAlerts">—</strong>
+        <span class="kpi-note" id="kpiAlertsNote">по всем линиям</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Consumer lag</span>
+        <strong class="kpi-value" id="kpiLag">—</strong>
+        <span class="kpi-note" id="kpiLagNote">сообщений в исходном топике</span>
+      </article>
+    </section>
+
+    <main class="content-grid">
+      <section class="panel devices-panel" aria-labelledby="devicesTitle">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">ОБОРУДОВАНИЕ</p>
+            <h2 id="devicesTitle">Состояние устройств</h2>
+          </div>
+          <div class="filters">
+            <label>Линия
+              <select id="lineFilter">
+                <option value="all">Все линии</option>
+              </select>
+            </label>
+            <label>Устройство
+              <select id="deviceFilter"></select>
+            </label>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Статус</th>
+                <th>Устройство</th>
+                <th>Линия</th>
+                <th>Температура, °C</th>
+                <th>Вибрация, мм/с</th>
+                <th>Окно</th>
+              </tr>
+            </thead>
+            <tbody id="devicesBody">
+              <tr><td colspan="6" class="empty-cell">Ожидание данных…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel detail-panel" aria-labelledby="detailTitle">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">ДИАГНОСТИКА</p>
+            <h2 id="detailTitle">Выбранное устройство</h2>
+          </div>
+          <div class="detail-meta" id="detailMeta">—</div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-head">
+            <span>Температура</span>
+            <span class="chart-legend"><i class="legend-avg"></i>средняя <i class="legend-max"></i>максимум</span>
+          </div>
+          <canvas id="tempChart" height="220" aria-label="График температуры"></canvas>
+        </div>
+        <div class="chart-card">
+          <div class="chart-head">
+            <span>Вибрация</span>
+            <span class="chart-legend"><i class="legend-avg"></i>средняя <i class="legend-max"></i>максимум</span>
+          </div>
+          <canvas id="vibChart" height="220" aria-label="График вибрации"></canvas>
+        </div>
+        <div class="detail-stats" id="detailStats"></div>
+      </section>
+
+      <section class="panel alerts-panel" aria-labelledby="alertsTitle">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">СОБЫТИЯ</p>
+            <h2 id="alertsTitle">Оповещения</h2>
+          </div>
+          <span class="panel-note" id="alertsCount">—</span>
+        </div>
+        <div class="alerts-list" id="alertsList">
+          <p class="empty-cell">Ожидание данных…</p>
+        </div>
+      </section>
+
+      <section class="panel pipeline-panel" aria-labelledby="pipelineTitle">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">КОНВЕЙЕР</p>
+            <h2 id="pipelineTitle">Состояние обработки</h2>
+          </div>
+          <span class="panel-note" id="instancesCount">—</span>
+        </div>
+        <div class="pipeline-grid">
+          <div><span>Обработано</span><strong id="processedTotal">—</strong></div>
+          <div><span>Дубликаты</span><strong id="duplicateTotal">—</strong></div>
+          <div><span>Опоздавшие</span><strong id="lateTotal">—</strong></div>
+          <div><span>В DLQ</span><strong id="invalidTotal">—</strong></div>
+          <div><span>Ошибки обработки</span><strong id="processingErrors">—</strong></div>
+          <div><span>Окна / сессии</span><strong id="windowsTotal">—</strong></div>
+        </div>
+        <div class="dlq-block">
+          <h3>Последние сообщения DLQ</h3>
+          <div id="dlqList" class="dlq-list"><p class="empty-cell">Нет сообщений</p></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span id="frameworkNote">Kafka · Spark Structured Streaming · PostgreSQL · FastAPI</span>
+      <span>Синтетическая телеметрия для учебного проекта</span>
+    </footer>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

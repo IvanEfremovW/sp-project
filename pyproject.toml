@@ -1,0 +1,45 @@
+[project]
+name = "manufacturing-digital-twin"
+version = "0.1.0"
+description = "Streaming digital twin of a production line"
+readme = "README.md"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "confluent-kafka>=2.12.0,<3",
+    "fastapi>=0.115.0,<1",
+    "orjson>=3.10.0,<4",
+    "pydantic>=2.10.0,<3",
+    "pydantic-settings>=2.7.0,<3",
+    "psycopg[binary]>=3.2.0,<4",
+    "uvicorn[standard]>=0.30.0,<1",
+]
+
+[project.optional-dependencies]
+spark = [
+    "pyspark==4.3.0",
+]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.28.0,<1",
+    "pytest>=8.3.0,<9",
+    "ruff>=0.9.0,<1",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/manufacturing_digital_twin"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]

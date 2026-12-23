@@ -1,0 +1,6 @@
+FROM apache/spark:4.3.0-python3
+
+USER root
+RUN mkdir -p /tmp/spark-checkpoints \
+    && chown -R 185:0 /tmp/spark-checkpoints
+USER 185:0
